@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astro Studios | Our Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+body{background:black;color:white;overflow-x:hidden;}
+nav{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;background:#0a0a0a;border-bottom:1px solid #222;position:sticky;top:0;z-index:1000;}
+nav .logo{color:yellow;font-weight:700;letter-spacing:2px;font-size:1.5rem;}
+nav .back-btn{color:white;font-weight:500;background:none;border:1px solid yellow;padding:0.3rem 0.8rem;border-radius:10px;cursor:pointer;text-decoration:none;transition:.3s;}
+nav .back-btn:hover{background:yellow;color:black;transform:scale(1.05);}
+.hero{height:50vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.85)),url("https://images.unsplash.com/photo-1511379938547-c1f69419868d") center/cover no-repeat;animation:fadeIn 1.5s ease;}
+.hero h1{font-size:3rem;margin-bottom:1rem;font-weight:700;letter-spacing:2px;color:yellow;text-shadow:0 0 10px yellow;}
+.hero p{max-width:600px;opacity:.8;text-align:center;}
+.services{padding:5rem 2rem;text-align:center;}
+.services h2{margin-bottom:3rem;font-size:2.2rem;color:yellow;text-shadow:0 0 10px yellow;}
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;}
+.card{position:relative;height:300px;border-radius:20px;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;transition:.4s;box-shadow:0 0 20px rgba(255,255,0,0.1);}
+.card::before{content:"";position:absolute;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:1;transition:.4s;}
+.card h3, .card p{position:relative;z-index:2;color:white;}
+.card h3{color:yellow;margin-bottom:1rem;font-size:1.3rem;}
+.card:hover::before{background:rgba(0,0,0,.3);}
+.card:hover{transform:scale(1.05);box-shadow:0 0 25px yellow;}
+.beats{background:url("https://images.unsplash.com/photo-1507838153414-b4b713384a76") center/cover no-repeat;}
+.recording{background:url("https://images.unsplash.com/photo-1492724441997-5dc865305da7") center/cover no-repeat;}
+.mixing{background:url("https://images.unsplash.com/photo-1515165562835-c3b8c8a2b52d") center/cover no-repeat;}
+.mixtape{background:url("https://images.unsplash.com/photo-1508704019882-f9cf40e475b4") center/cover no-repeat;}
+footer{text-align:center;padding:2rem;background:#0a0a0a;color:#777;margin-top:4rem;animation:fadeInFooter 2s ease;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes fadeInFooter{from{opacity:0;}to{opacity:1;}}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">Astro Studios</div>
+<a href="index.html" class="back-btn">← Back</a>
+</nav>
+
+<section class="hero">
+<h1>Our Services</h1>
+<p>Explore our music production, recording, mixing, and mastering services crafted to elevate your sound.</p>
+</section>
+
+<section class="services">
+<h2>What We Offer</h2>
+<div class="service-grid">
+
+<a href="book.html" class="card beats">
+<div>
+<h3>Beats Production</h3>
+<p>Custom beats tailored to your sound and style.</p>
+</div>
+</a>
+
+<a href="book.html" class="card recording">
+<div>
+<h3>Master Recording</h3>
+<p>High-quality vocal and instrumental recording sessions.</p>
+</div>
+</a>
+
+<a href="book.html" class="card mixing">
+<div>
+<h3>Mixing & Mastering</h3>
+<p>Polished, radio-ready sound for every project.</p>
+</div>
+</a>
+
+<a href="book.html" class="card mixtape">
+<div>
+<h3>Mixtape Recording</h3>
+<p>Full project recording experience from start to finish.</p>
+</div>
+</a>
+
+</div>
+</section>
+
+<footer>
+© 2026 Astro Studios
+</footer>
+
+</body>
+</html>

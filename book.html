@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astro Studios | Booking</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:black;
+color:white;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+align-items:center;
+min-height:100vh;
+animation:fadeInBody 1.5s ease;
+}
+
+/* Background animated gradient glow */
+body::before{
+content:"";
+position:fixed;
+width:600px;
+height:600px;
+background:radial-gradient(circle, rgba(255,255,0,0.15), transparent 70%);
+top:-200px;
+left:-200px;
+animation:moveGlow 8s infinite alternate ease-in-out;
+z-index:-1;
+}
+
+@keyframes moveGlow{
+0%{transform:translate(0,0);}
+100%{transform:translate(200px,200px);}
+}
+
+@keyframes fadeInBody{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* NAVBAR */
+nav{
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:1rem 2rem;
+background:#0a0a0a;
+border-bottom:1px solid #222;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav .logo{
+color:yellow;
+font-weight:700;
+letter-spacing:2px;
+font-size:1.5rem;
+}
+
+nav .back-btn{
+color:white;
+font-weight:500;
+background:none;
+border:1px solid yellow;
+padding:0.3rem 0.8rem;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+text-decoration:none;
+}
+
+nav .back-btn:hover{
+background:yellow;
+color:black;
+transform:scale(1.05);
+}
+
+/* Container */
+.container{
+width:400px;
+padding:40px;
+background:#0a0a0a;
+border-radius:20px;
+box-shadow:0 0 30px rgba(255,255,0,0.15);
+animation:slideUp 1.2s ease;
+margin-top:2rem;
+}
+
+@keyframes slideUp{
+from{transform:translateY(50px);opacity:0;}
+to{transform:translateY(0);opacity:1;}
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+color:yellow;
+letter-spacing:3px;
+animation:glowText 2s infinite alternate;
+}
+
+@keyframes glowText{
+from{text-shadow:0 0 5px yellow;}
+to{text-shadow:0 0 20px yellow;}
+}
+
+form{
+display:flex;
+flex-direction:column;
+}
+
+input, select, textarea{
+padding:12px;
+margin-bottom:15px;
+border-radius:10px;
+border:1px solid #222;
+background:#111;
+color:white;
+transition:0.4s;
+}
+
+input:focus, select:focus, textarea:focus{
+border:1px solid yellow;
+box-shadow:0 0 15px rgba(255,255,0,0.6);
+transform:scale(1.03);
+}
+
+button{
+padding:14px;
+background:yellow;
+border:none;
+color:black;
+font-weight:bold;
+cursor:pointer;
+border-radius:10px;
+transition:0.4s;
+animation:pulse 2s infinite;
+}
+
+button:hover{
+background:white;
+transform:scale(1.05);
+box-shadow:0 0 20px yellow;
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 0 rgba(255,255,0,0.4);}
+50%{box-shadow:0 0 20px rgba(255,255,0,0.7);}
+100%{box-shadow:0 0 0 rgba(255,255,0,0.4);}
+}
+
+footer{
+margin-top:auto;
+padding:20px 0;
+font-size:12px;
+color:#555;
+animation:fadeInFooter 3s ease;
+}
+
+@keyframes fadeInFooter{
+from{opacity:0;}
+to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav>
+<div class="logo">Astro Studios</div>
+<a href="index.html" class="back-btn">← Back</a>
+</nav>
+
+<div class="container">
+
+<h1>Astro Studios</h1>
+
+<form action="https://formsubmit.co/jy7542282@gmail.com" method="POST">
+
+<input type="hidden" name="_subject" value="New Astro Studios Booking!">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="table">
+
+<input type="text" name="Artist Name" placeholder="Artist Name" required>
+
+<input type="email" name="Email Address" placeholder="Email Address" required>
+
+<select name="Service Type" required>
+<option value="">Select Service</option>
+<option>Beats Production</option>
+<option>Master Recording Session</option>
+<option>Mixing & Mastering</option>
+<option>Mixtape Recording</option>
+</select>
+
+<input type="date" name="Preferred Date" required>
+
+<input type="time" name="Preferred Time" required>
+
+<textarea name="Project Details" placeholder="Tell us about your project"></textarea>
+
+<button type="submit">Confirm Booking</button>
+
+</form>
+
+</div>
+
+<footer>
+© 2026 Astro Studios
+</footer>
+
+</body>
+</html>

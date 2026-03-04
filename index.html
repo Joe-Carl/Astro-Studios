@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astro Studios | Book a Session</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#000;
+color:white;
+overflow-x:hidden;
+animation:fadeInPage 1.2s ease;
+}
+
+/* NAVBAR */
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:1.2rem 2rem;
+background:#0a0a0a;
+position:sticky;
+top:0;
+z-index:1000;
+border-bottom:1px solid #222;
+}
+
+.logo{
+font-size:1.5rem;
+font-weight:700;
+color:#facc15;
+letter-spacing:2px;
+}
+
+nav a{
+margin-left:1.5rem;
+text-decoration:none;
+color:white;
+transition:.3s;
+font-weight:500;
+}
+
+nav a:hover{
+color:#facc15;
+}
+
+/* HERO */
+.hero{
+height:95vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:
+linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.85)),
+url("https://images.unsplash.com/photo-1511379938547-c1f69419868d") center/cover no-repeat;
+animation:fadeIn 1.5s ease;
+}
+
+.hero h1{
+font-size:3.5rem;
+margin-bottom:1rem;
+font-weight:700;
+letter-spacing:3px;
+animation:floatText 3s ease-in-out infinite alternate;
+}
+
+.hero h1 span{
+color:#facc15;
+}
+
+.hero p{
+max-width:600px;
+margin-bottom:2rem;
+opacity:.8;
+transition:opacity 1s ease;
+}
+
+.hero button{
+padding:.9rem 2.5rem;
+border:none;
+background:#facc15;
+color:black;
+font-weight:600;
+border-radius:50px;
+cursor:pointer;
+transition:.3s;
+}
+
+.hero button:hover{
+transform:translateY(-5px) scale(1.05);
+box-shadow:0 10px 25px rgba(250,204,21,.5);
+}
+
+/* SERVICES */
+.services{
+padding:5rem 2rem;
+text-align:center;
+background:#0d0d0d;
+}
+
+.services h2{
+margin-bottom:3rem;
+font-size:2.2rem;
+color:#facc15;
+}
+
+.service-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:2rem;
+}
+
+.card{
+position:relative;
+height:300px;
+border-radius:20px;
+overflow:hidden;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+transition:.4s;
+opacity:0;
+transform:translateY(50px);
+}
+
+.card::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.75);
+z-index:1;
+}
+
+.card h3, .card p{
+position:relative;
+z-index:2;
+}
+
+.card h3{
+color:#facc15;
+margin-bottom:1rem;
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+transition: all 0.8s ease;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+/* Background images per service */
+.beats{
+background:url("https://images.unsplash.com/photo-1507838153414-b4b713384a76") center/cover no-repeat;
+}
+
+.recording{
+background:url("https://images.unsplash.com/photo-1492724441997-5dc865305da7") center/cover no-repeat;
+}
+
+.mixing{
+background:url("https://images.unsplash.com/photo-1515165562835-c3b8c8a2b52d") center/cover no-repeat;
+}
+
+.mixtape{
+background:url("https://images.unsplash.com/photo-1508704019882-f9cf40e475b4") center/cover no-repeat;
+}
+
+/* BOOKING */
+.booking{
+padding:5rem 2rem;
+background:#000;
+text-align:center;
+}
+
+.booking h2{
+margin-bottom:2rem;
+color:#facc15;
+animation:fadeIn 1.5s ease;
+}
+
+form{
+max-width:500px;
+margin:auto;
+animation:slideUp 1.2s ease;
+}
+
+input, select, textarea{
+width:100%;
+padding:1rem;
+margin-bottom:1rem;
+border-radius:10px;
+border:none;
+outline:none;
+background:#111;
+color:white;
+border:1px solid #333;
+transition:0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus{
+border:1px solid #facc15;
+box-shadow:0 0 15px rgba(250,204,21,.5);
+transform:scale(1.03);
+}
+
+button.submit{
+background:#facc15;
+color:black;
+font-weight:600;
+padding:1rem;
+border:none;
+border-radius:50px;
+cursor:pointer;
+transition:.3s;
+}
+
+button.submit:hover{
+transform:scale(1.05);
+box-shadow:0 10px 25px rgba(250,204,21,.5);
+}
+
+footer{
+text-align:center;
+padding:2rem;
+background:#0a0a0a;
+color:#777;
+animation:fadeIn 2s ease;
+}
+
+/* KEYFRAMES */
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+@keyframes fadeInPage{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+@keyframes floatText{
+from{transform:translateY(0px);}
+to{transform:translateY(-10px);}
+}
+
+@keyframes slideUp{
+from{transform:translateY(50px);opacity:0;}
+to{transform:translateY(0);opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Astro Studios</div>
+<nav>
+<a href="service.html">Services</a>
+<a href="book.html">Book Session</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Where <span>Sound</span> Becomes Art</h1>
+<p>Professional music production, recording and mastering services designed to elevate your sound to industry standard.</p>
+<button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+Book Now
+</button>
+</section>
+
+<section class="services" id="services">
+<h2>Our Services</h2>
+
+<div class="service-grid">
+
+<div class="card beats">
+<div>
+<h3>Beats Production</h3>
+<p>Custom beats tailored to your sound.</p>
+</div>
+</div>
+
+<div class="card recording">
+<div>
+<h3>Master Recording</h3>
+<p>Premium vocal recording sessions.</p>
+</div>
+</div>
+
+<div class="card mixing">
+<div>
+<h3>Mixing & Mastering</h3>
+<p>Clean, radio-ready sound.</p>
+</div>
+</div>
+
+<div class="card mixtape">
+<div>
+<h3>Mixtape Recording</h3>
+<p>Full project recording experience.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="booking" id="booking">
+<h2>Book a Studio Session</h2>
+
+<form action="https://formsubmit.co/jy7542282@gmail.com" method="POST">
+
+<input type="hidden" name="_subject" value="New Booking - Astro Studios">
+<input type="hidden" name="_captcha" value="false">
+
+<input type="text" name="Artist Name" placeholder="Artist / Group Name" required>
+<input type="email" name="Email" placeholder="Email Address" required>
+<input type="text" name="Phone" placeholder="Phone Number" required>
+
+<select name="Service Type" required>
+<option value="">Select Service</option>
+<option>Beats Production</option>
+<option>Master Recording Session</option>
+<option>Mixing & Mastering</option>
+<option>Mixtape Recording</option>
+</select>
+
+<textarea name="Project Details" placeholder="Tell us about your project..." rows="4"></textarea>
+
+<input type="date" name="Preferred Date" required>
+<input type="time" name="Preferred Time" required>
+
+<button type="submit" class="submit">Confirm Booking</button>
+
+</form>
+</section>
+
+<footer>
+© 2026 Astro Studios. All rights reserved.
+</footer>
+
+<script>
+// Animate service cards on scroll
+const cards = document.querySelectorAll(".card");
+
+window.addEventListener("scroll", () => {
+cards.forEach(card => {
+const cardTop = card.getBoundingClientRect().top;
+if(cardTop < window.innerHeight - 50){
+card.classList.add("show");
+}
+});
+});
+</script>
+
+</body>
+</html>
